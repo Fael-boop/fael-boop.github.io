@@ -31,7 +31,7 @@ ul{margin:0;padding-left:18px}
 li{margin-bottom:6px}
 button{font:inherit;color:inherit;cursor:pointer}
 .mono,kbd{font-family:"Geist Mono",ui-monospace,monospace}
-.page{position:relative;max-width:1180px;margin:0 auto;padding:0 max(5vw,16px);display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:72px}
+.page{--pad:max(5vw,16px);position:relative;max-width:1180px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:72px}
 .side{position:sticky;top:0;height:100vh;padding:72px 0 48px;display:flex;flex-direction:column}
 .side h1{font-size:clamp(34px,3.6vw,44px);font-weight:700}
 .role{font-size:18px;font-weight:500;margin-top:10px}
@@ -47,18 +47,20 @@ kbd{font-size:12px;padding:2px 6px;border:1px solid var(--rule);border-radius:4p
 .toc a:hover,.toc a.on{color:var(--ink);text-decoration:none}
 .toc a:hover:before,.toc a.on:before{width:56px}
 .contact{margin-top:auto;display:flex;flex-direction:column;gap:6px;font-size:15px}
-.contact a,.contact span{display:inline-flex;align-items:center;min-height:32px}
+.contact a{display:inline-flex;align-items:center;min-height:32px}
+.short,.mnav{display:none}
 main{padding:72px 0 96px}
 section{padding-bottom:72px}
 .h{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
 .about p{font-size:17px;max-width:64ch}
 h2{font-size:26px;font-weight:600;margin-bottom:8px}
 .lede{color:var(--mute);max-width:62ch}
-.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:18px}
-.pane{display:flex;flex-direction:column}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:560px;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:18px}
+.pane{display:flex;flex-direction:column;min-height:0}
+.demo .chips{margin:0;padding:10px 12px;border-top:1px solid var(--rule);background:var(--bg)}
 .bar{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;font-size:13px;font-weight:600;border-bottom:1px solid var(--rule)}
 .bar span{font-weight:400;color:var(--mute)}
-.chat{height:400px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--chat)}
+.chat{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--chat)}
 .msg{max-width:86%;padding:8px 12px;border-radius:12px 12px 12px 3px;font-size:15px;line-height:1.45;background:var(--bg);border:1px solid var(--rule)}
 .msg.u{align-self:flex-end;background:var(--mine);border-color:transparent;border-radius:12px 12px 3px 12px}
 .msg.s{align-self:center;max-width:100%;background:transparent;border:1px dashed var(--faint);color:var(--mute);font-size:13px;border-radius:8px;text-align:center}
@@ -67,7 +69,7 @@ h2{font-size:26px;font-weight:600;margin-bottom:8px}
 .tr{background:#0e1014;color:#c9cdd6}
 .tr .bar{border-color:#23252b;color:#e9eaee}
 .tr .bar span{color:#7d828c}
-.trace{height:400px;overflow:auto;padding:14px;font:400 12.5px/1.55 "Geist Mono",ui-monospace,monospace}
+.trace{flex:1;min-height:0;overflow:auto;padding:14px;font:400 12.5px/1.55 "Geist Mono",ui-monospace,monospace}
 .ev{padding:0 0 12px 14px;border-left:1px solid #2a2d34;position:relative}
 .ev:before{content:"";position:absolute;left:-4px;top:6px;width:7px;height:7px;border-radius:50%;background:#4a4f59}
 .ev.call:before{background:#8ba6ff}.ev.ok:before{background:#5fd08f}.ev.err:before{background:#ff7b72}
@@ -87,6 +89,7 @@ h2{font-size:26px;font-weight:600;margin-bottom:8px}
 .meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 16px;font-size:14px;color:var(--mute)}
 .meta .mono{font-size:13px}
 .case p,.dec li{max-width:66ch}
+.nb{white-space:nowrap}
 .sub{font-size:14px;font-weight:600;margin:22px 0 10px}
 .dec b{font-weight:600}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
@@ -141,8 +144,12 @@ footer{font-size:14px;color:var(--mute);padding-top:24px;border-top:1px solid va
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
 }
-@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static;height:auto;padding:48px 0 8px}.toc{display:none}.contact{margin-top:20px;flex-direction:row;flex-wrap:wrap;gap:6px 20px}main{padding-top:32px}}
-@media(max-width:640px){.demo{grid-template-columns:minmax(0,1fr)}.chat{height:340px}.trace{height:240px}.arch{grid-template-columns:minmax(0,1fr);padding:14px}.arr{transform:rotate(90deg);height:24px}.nfg{grid-template-columns:minmax(0,1fr)}.fld{border-right:0}.job,.skills{grid-template-columns:minmax(0,1fr);gap:4px}.skills dt{padding-top:10px}}
+@media(max-width:900px){html{scroll-padding-top:64px}.page{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static;height:auto;padding:40px 0 24px}.toc,.kbtn,.full{display:none}.short{display:inline}
+.contact{margin-top:20px;flex-direction:row;flex-wrap:wrap;gap:8px}.contact a{min-height:44px;padding:0 18px;border:1px solid var(--rule);border-radius:999px;color:var(--ink);font-size:14.5px;font-weight:500}
+.mnav{display:flex;gap:22px;position:sticky;top:0;z-index:5;margin:0 calc(-1*var(--pad));padding:0 var(--pad);overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-block:1px solid var(--rule)}
+.mnav::-webkit-scrollbar{display:none}.mnav a{flex:none;display:inline-flex;align-items:center;min-height:48px;color:var(--mute);font-size:14.5px;font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}.mnav a.on{color:var(--ink);border-color:var(--ink)}.mnav a:hover{text-decoration:none}
+main{padding:36px 0 64px}section{padding-bottom:52px}}
+@media(max-width:640px){h2{font-size:23px}.case h3{font-size:21px}.about p{font-size:16.5px}.demo{grid-template-columns:minmax(0,1fr);height:auto}.chat{flex:none;height:300px}.trace{flex:none;height:230px}.demo .chips{min-height:122px;align-content:flex-start}.chip{font-size:14px;padding:8px 14px;line-height:1.3}.arch{grid-template-columns:minmax(0,1fr);padding:14px}.arr{transform:rotate(90deg);height:24px}.nfg{grid-template-columns:minmax(0,1fr)}.fld{border-right:0}.job,.skills{grid-template-columns:minmax(0,1fr);gap:4px}.skills dt{padding-top:10px}}
 </style>
 </head>
 <body>
@@ -161,11 +168,15 @@ footer{font-size:14px;color:var(--mute);padding-top:24px;border-top:1px solid va
   <li><a href="#competencias">Competências</a></li>
  </ul>
  <div class="contact">
-  <a href="https://github.com/Fael-boop">github.com/Fael-boop</a>
-  <a href="https://linkedin.com/in/raphael-laureano">linkedin.com/in/raphael-laureano</a>
-  <a href="mailto:raphael.laureano6@gmail.com">raphael.laureano6@gmail.com</a>
+  <a href="https://github.com/Fael-boop"><span class="full">github.com/Fael-boop</span><span class="short">GitHub</span></a>
+  <a href="https://linkedin.com/in/raphael-laureano"><span class="full">linkedin.com/in/raphael-laureano</span><span class="short">LinkedIn</span></a>
+  <a href="mailto:raphael.laureano6@gmail.com"><span class="full">raphael.laureano6@gmail.com</span><span class="short">E-mail</span></a>
  </div>
 </aside>
+
+<nav class="mnav" aria-label="Seções">
+ <a href="#sobre">Sobre</a><a href="#demo">Demonstração</a><a href="#projetos">Projetos</a><a href="#experiencia">Experiência</a><a href="#competencias">Competências</a>
+</nav>
 
 <main>
 
@@ -179,19 +190,19 @@ footer{font-size:14px;color:var(--mute);padding-top:24px;border-top:1px solid va
 <section id="demo">
  <div class="h">Demonstração</div>
  <h2>Converse com a Lia e veja o que roda por trás</h2>
- <p class="lede">Escolha uma mensagem como se fosse a cliente de um salão. À direita aparece o que o agente faz a cada passo: qual ferramenta o modelo chamou, o que o código respondeu e onde ficam as travas.</p>
+ <p class="lede">Escolha uma mensagem como se fosse a cliente de um salão. O painel escuro mostra o que o agente faz a cada passo: qual ferramenta o modelo chamou, o que o código respondeu e onde ficam as travas.</p>
  <div class="demo">
   <div class="pane">
    <div class="bar">Lia · Studio Bella <span>atendente virtual</span></div>
    <div class="chat" id="chat" aria-live="polite"></div>
+   <div class="chips" id="chips"></div>
   </div>
   <div class="pane tr">
    <div class="bar">Por trás da conversa <span>modelo e código</span></div>
    <div class="trace" id="trace"></div>
   </div>
  </div>
- <div class="chips" id="chips"></div>
- <p class="fine">Simulação no navegador, com o mesmo fluxo e os mesmos nomes de ferramenta do sistema real. Negócio e nomes fictícios; nenhuma chamada a modelo é feita nesta página.</p>
+ <p class="fine" style="margin-top:12px">Simulação no navegador, com o mesmo fluxo e os mesmos nomes de ferramenta do sistema real. Negócio e nomes fictícios; nenhuma chamada a modelo é feita nesta página.</p>
 </section>
 
 <section id="projetos">
@@ -232,7 +243,7 @@ footer{font-size:14px;color:var(--mute);padding-top:24px;border-top:1px solid va
  <article class="case">
   <h3>Alex: nota fiscal de serviço por texto ou voz</h3>
   <div class="meta"><span>Sefácil</span><span>nov/2026</span><span>Agente com LLM</span></div>
-  <p>Emitir uma NFS-e exige preencher dezenas de campos fiscais. O dono da empresa quer só dizer o que vendeu. O Alex recebe uma frase e monta a nota. Experimente: escolha um pedido e confirme.</p>
+  <p>Emitir uma <span class="nb">NFS-e</span> exige preencher dezenas de campos fiscais. O dono da empresa quer só dizer o que vendeu. O Alex recebe uma frase e monta a nota. Experimente: escolha um pedido e confirme.</p>
   <div class="chips" id="alexChips" style="margin:4px 0 12px"></div>
   <div class="nf">
    <div class="nfg">
@@ -284,10 +295,10 @@ footer{font-size:14px;color:var(--mute);padding-top:24px;border-top:1px solid va
    <div class="co">Sefácil · ERP em nuvem para pequenas e médias empresas</div>
    <ul>
     <li>Responsável pelo desenvolvimento, pela infraestrutura e pelo suporte técnico de um ERP multiempresa com mais de cem clientes pagantes. Mais de 1.200 commits só nos últimos quatro meses.</li>
-    <li>Emissão fiscal: NF-e e NFC-e com motor de tributação único, NFS-e no padrão nacional e em prefeituras de Goiás, CT-e 4.00 reescrito, MDF-e e os novos grupos IBS/CBS da reforma tributária.</li>
+    <li>Emissão fiscal: <span class="nb">NF-e</span> e <span class="nb">NFC-e</span> com motor de tributação único, <span class="nb">NFS-e</span> no padrão nacional e em prefeituras de Goiás, <span class="nb">CT-e</span> 4.00 reescrito, <span class="nb">MDF-e</span> e os novos grupos IBS/CBS da reforma tributária.</li>
     <li>Integrações com Mercado Livre, Shopee, Amazon e TikTok Shop: pedido vira nota fiscal e a nota volta para a loja sem intervenção manual.</li>
     <li>Pagamentos: TEF na maquininha do Mercado Pago, mensalidade recorrente no cartão e cobrança automática pelo WhatsApp.</li>
-    <li>Agentes de IA em produção: emissão de NFS-e por texto ou voz, leitura de documentos com visão e assistente de suporte com ferramentas.</li>
+    <li>Agentes de IA em produção: emissão de <span class="nb">NFS-e</span> por texto ou voz, leitura de documentos com visão e assistente de suporte com ferramentas.</li>
     <li>Revisões de segurança (isolamento de dados por empresa, escalada de permissão, XSS), verificação em duas etapas e migração do banco para um cluster próprio de alta disponibilidade.</li>
    </ul>
   </div>
@@ -313,7 +324,7 @@ footer{font-size:14px;color:var(--mute);padding-top:24px;border-top:1px solid va
   <dt>Frontend</dt><dd>React, Vite, Tailwind.</dd>
   <dt>Infraestrutura</dt><dd>Linux, Docker, Patroni, etcd, Cloudflare, Easypanel, backups e planos de contingência.</dd>
   <dt>Qualidade</dt><dd>Vitest, Playwright, ambiente de desenvolvimento separado, deploy versionado, revisões de segurança.</dd>
-  <dt>Domínio</dt><dd>Fiscal brasileiro (NF-e, NFC-e, NFS-e, CT-e, MDF-e, IBS/CBS), marketplaces, meios de pagamento e TEF.</dd>
+  <dt>Domínio</dt><dd>Fiscal brasileiro (<span class="nb">NF-e</span>, <span class="nb">NFC-e</span>, <span class="nb">NFS-e</span>, <span class="nb">CT-e</span>, <span class="nb">MDF-e</span>, IBS/CBS), marketplaces, meios de pagamento e TEF.</dd>
  </dl>
 </section>
 
@@ -370,7 +381,7 @@ const chat=$('chat'),trace=$('trace'),chips=$('chips');
 const put=(box,cls,html)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;box.appendChild(d);box.scrollTop=box.scrollHeight;return d};
 const fmt=t=>esc(t).replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
 const ev=(cls,head,body,why)=>put(trace,'ev '+cls,head+(body?'<pre>'+esc(body)+'</pre>':'')+(why?'<div class="why">'+esc(why)+'</div>':''));
-const showChips=ids=>{chips.innerHTML=ids.map(i=>`<button class="chip${C[i].alt?' alt':''}" type="button" data-c="${i}">${esc(C[i].l)}</button>`).join('')+(ids===START?'':'<button class="chip alt" type="button" data-c="reset">Recomeçar</button>')};
+const showChips=ids=>{chips.innerHTML=ids.map(i=>`<button class="chip${C[i].alt?' alt':''}" type="button" data-c="${i}">${esc(C[i].l)}</button>`).join('')+(ids===START?'':'<button class="chip alt" type="button" data-c="reset">Recomeçar</button>');chat.scrollTop=chat.scrollHeight};
 const reset=()=>{chat.innerHTML='';trace.innerHTML='';put(chat,'msg',fmt('Oi! Sou a Lia, atendente virtual do Studio Bella. Como posso te ajudar?'));ev('','<b>aguardando mensagem</b>','','Prompt montado: instruções, serviços, horários e regras do negócio primeiro (em cache); hora atual e cliente por último.');showChips(START)};
 let busy=false;
 const play=async id=>{
@@ -431,10 +442,10 @@ addEventListener('keydown',e=>{
 if(!/Mac|iPhone|iPad/.test(navigator.platform||''))0;else $('kopen').querySelector('kbd').textContent='⌘ K';
 
 /* seção ativa no menu */
-const links=[...document.querySelectorAll('.toc a')];
-const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const links=[...document.querySelectorAll('.toc a,.mnav a')];
+const secs=[...new Set(links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean))];
 if('IntersectionObserver' in window&&secs.length){
- const tocIo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-40% 0px -55% 0px'});
+ const tocIo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on&&a.parentNode.classList.contains('mnav')&&a.parentNode.offsetParent)a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.offsetLeft-16,behavior:'smooth'})})},{rootMargin:'-40% 0px -55% 0px'});
  secs.forEach(s=>tocIo.observe(s));
 }
 }
