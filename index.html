@@ -11,442 +11,294 @@
 <meta property="og:url" content="https://fael-boop.github.io/">
 <meta property="og:image" content="https://fael-boop.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e0e0e">
+<meta name="theme-color" content="#0b0c0f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <!-- Ícones de tecnologia: skill-icons (github.com/tandpfun/skill-icons), licença MIT. -->
 <style>
-:root{color-scheme:dark;--bg:#0e0e0e;--ink:#f3f3f1;--grey:#a3a3a3;--line:#2a2a2a;--soft:#171717;--blue:#1f4ed8;--deep:#163aa6;--sky:#8ba6ff;--gut:max(5vw,16px,calc((100vw - 1240px)/2));--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root{color-scheme:dark;--bg:#0b0c0f;--ink:#e9eaee;--mute:#9a9fa9;--faint:#6d727c;--rule:#23252b;--box:#131519;--link:#8ba6ff;--chat:#0f1114;--mine:#1c3626;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,svg{max-width:100%}
-a{color:inherit;text-underline-offset:3px}
-p,ul{margin:0}
-h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(32px,4vw,52px);max-width:20ch}
-h3{font-size:clamp(22px,2.1vw,28px)}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+p,ul,h1,h2,h3{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-.band{padding:clamp(56px,7vw,112px) var(--gut)}
-.top-rule{border-top:8px solid var(--ink);padding-top:22px}
-.lede{color:#cfcfcc;max-width:62ch;margin-top:18px}
-.fine{color:var(--grey);font-size:14px}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
 .nb{white-space:nowrap}
+.page{max-width:880px;margin:0 auto;padding:clamp(40px,8vw,96px) max(5vw,16px) 48px}
 
-/* barra */
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 var(--gut);display:flex;align-items:center;gap:28px;min-height:64px}
-.me{font-weight:800;font-stretch:112%;font-size:19px;text-decoration:none;flex:none}
-.top nav{display:flex;gap:24px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.top nav a{flex:none;color:var(--grey);text-decoration:none;font-size:15px;padding-block:12px}
-.top nav a:hover{color:var(--ink)}
-.cv{flex:none;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;text-decoration:none;padding:10px 16px}
-.cv:hover{background:var(--sky)}
+/* cabeçalho */
+.head{display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:center}
+.head img{width:120px;height:120px;border-radius:50%;object-fit:cover;background:var(--box)}
+h1{font-size:clamp(28px,4vw,36px);font-weight:600;line-height:1.15;letter-spacing:-.02em}
+.title{font-size:18px;margin-top:6px}
+.loc{color:var(--mute);margin-top:2px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.lk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:8px;background:var(--box);color:var(--ink);font-size:15px;font-weight:500}
+.lk:hover{border-color:#3a3d45;text-decoration:none}
+.lk svg{width:17px;height:17px;flex:none;color:var(--mute)}
+.toc{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:40px;padding-bottom:14px;border-bottom:1px solid var(--rule);font-size:15px}
+.toc a{color:var(--mute);padding-block:6px}
+.toc a:hover{color:var(--ink);text-decoration:none}
 
-/* botões */
-.b{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:2px solid var(--ink);font-weight:700;font-size:16px;text-decoration:none;background:none}
-.b:hover{background:var(--ink);color:var(--bg)}
-.b.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-.b.pri:hover{background:#fff;border-color:#fff;color:var(--blue)}
-.b svg{width:18px;height:18px;flex:none}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+/* seções */
+section{display:grid;grid-template-columns:168px minmax(0,1fr);gap:8px 32px;padding-top:56px}
+section>h2{font-size:15px;font-weight:500;color:var(--mute);line-height:1.6}
+.body>p+p{margin-top:16px}
+.body>p{color:#c9ccd3}
+.body strong{color:var(--ink);font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px;padding:20px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.figs b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.figs span{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:4px}
+.note{color:var(--faint);font-size:13px;margin-top:10px}
 
-/* abertura */
-.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:min(820px,calc(100svh - 64px))}
-.htxt{padding:clamp(48px,6vw,96px) clamp(24px,4vw,64px) clamp(48px,6vw,96px) var(--gut);display:flex;flex-direction:column;justify-content:center}
-.av{color:var(--sky);font-weight:600;font-size:16px}
-h1{font-size:clamp(44px,5.6vw,76px);margin-top:18px;max-width:9ch}
-.role{font-size:clamp(19px,1.7vw,22px);font-weight:600;margin-top:20px}
-.pitch{color:#cfcfcc;max-width:52ch;margin-top:16px}
-.soc{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:28px;font-size:15px;color:var(--grey)}
-.soc a{text-decoration:none;border-bottom:1px solid #555;padding-bottom:2px}
-.soc a:hover{color:var(--ink);border-color:var(--ink)}
-.hpic{background:var(--blue);position:relative;display:grid;place-items:center;padding:56px 24px 72px;overflow:hidden}
-.pw{position:relative;width:min(292px,82%)}
-.pw::before{content:"";position:absolute;inset:0;border-radius:44px;background:var(--deep);transform:translate(34px,26px)}
-.phone{position:relative;aspect-ratio:9/18.6;border-radius:44px;padding:11px;background:linear-gradient(140deg,#3a3a3c,#121214 38%,#0b0b0c);box-shadow:inset 0 0 0 1.5px #4a4a4e,inset 0 0 0 4px #0b0b0c}
-.phone::after{content:"";position:absolute;right:-4px;top:120px;width:4px;height:64px;border-radius:0 3px 3px 0;background:#26262a}
-.scr{height:100%;border-radius:34px;overflow:hidden;background:#efede8;display:flex;flex-direction:column;color:#151515}
-.sb{display:flex;justify-content:space-between;align-items:center;padding:11px 22px 4px;font-size:13px;font-weight:700}
-.sb i{width:72px;height:20px;border-radius:12px;background:#0b0b0c}
-.sb span:last-child{width:22px;height:11px;border:1.5px solid #151515;border-radius:3px;position:relative}
-.sb span:last-child::after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:#151515;border-radius:1px}
-.ph{display:flex;align-items:center;gap:10px;padding:8px 14px 10px;background:#fff;border-bottom:1px solid #dcd9d2}
-.ph img{width:34px;height:34px}
-.ph b{display:block;font-size:14px;line-height:1.2}
-.ph small{font-size:13px;color:#2f8f4e}
-.msgs{flex:1;display:flex;flex-direction:column;gap:8px;padding:14px 10px;overflow:hidden}
-.m{max-width:84%;background:#fff;border-radius:4px 14px 14px 14px;padding:8px 11px;font-size:13.5px;line-height:1.38;box-shadow:0 1px 0 #d6d2c9}
-.m.u{align-self:flex-end;background:#dbe4ff;border-radius:14px 4px 14px 14px}
-.m time{display:block;text-align:right;font-size:11px;color:#6b6b6b;margin-top:2px}
-.inp{margin:0 10px 14px;background:#fff;border-radius:22px;padding:10px 16px;font-size:13px;color:#8a8a8a}
-.cap{position:absolute;left:var(--capl,24px);bottom:22px;right:24px;color:#e3e9ff;font-size:14px}
+/* itens (experiência, projetos) */
+.item+.item{margin-top:44px}
+.item p.when{margin:0;color:var(--mute)}
+.item p.sub{margin-top:0;color:var(--mute)}
+.when{color:var(--mute);font-size:15px}
+.item h3{font-size:17px;font-weight:600;line-height:1.4}
+.item h3 a{color:var(--ink)}
+.item h3 a:hover{color:var(--link);text-decoration:none}
+.item h3 .ar{color:var(--mute);font-weight:400}
+.sub{color:var(--mute);font-size:15px}
+.item p{color:#c9ccd3;margin-top:10px}
+.item ul{margin-top:10px;padding-left:18px;color:#c9ccd3}
+.item li+li{margin-top:6px}
+.item li::marker{color:var(--faint)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:13px;line-height:1;padding:7px 10px;border-radius:999px;background:rgba(139,166,255,.1);color:var(--link)}
+.more{display:inline-block;margin-top:40px;font-weight:500}
+.row{display:grid;grid-template-columns:168px minmax(0,1fr);gap:4px 32px}
 
-/* números */
-.nums{margin-top:44px;border-top:1px solid var(--line)}
-.num{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:end;gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
-.num b{font-stretch:112%;font-weight:800;font-size:clamp(56px,8vw,116px);line-height:.92;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.num:first-child b{color:var(--sky)}
-.num p{font-size:clamp(18px,1.6vw,22px);max-width:36ch;padding-bottom:6px}
-.num p small{display:block;color:var(--grey);font-size:15px;margin-top:4px}
-
-/* o que faço */
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:48px}
-.svc div{border-top:4px solid var(--ink);padding-top:18px}
-.svc h3{font-size:21px}
-.svc p{color:#cfcfcc;font-size:16px;margin-top:10px}
-
-/* projetos */
-.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);margin-top:56px;padding-top:28px;border-top:8px solid var(--ink)}
-.feat+.feat{margin-top:88px}
-.ctx{color:var(--grey);font-size:15px}
-.pt{display:flex;align-items:center;gap:14px;margin-top:10px}
-.pt img{width:48px;height:48px;flex:none}
-.pt h3{font-size:clamp(30px,3.4vw,44px)}
-.meta{color:var(--sky);font-size:15px;font-weight:600;margin-top:12px}
-.feat p.d{color:#cfcfcc;margin-top:18px}
-.dec{list-style:none;padding:0;margin-top:22px;border-top:1px solid var(--line)}
-.dec li{padding:14px 0;border-bottom:1px solid var(--line);color:#cfcfcc;font-size:16px}
-.dec b{color:var(--ink);display:block;font-size:17px}
-.with{color:var(--grey);font-size:15px;margin-top:18px}
-.vis{background:var(--soft);padding:clamp(20px,3vw,32px);align-self:start}
-.hint{color:var(--grey);font-size:14px;margin-bottom:16px}
-.arch{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.15fr) 22px minmax(0,1fr);align-items:center;gap:8px}
-.col{display:grid;gap:10px}
-.node{display:block;width:100%;text-align:left;background:#242424;border:0;padding:12px;min-height:44px}
-.node b{display:block;font-size:15px;line-height:1.25}
-.node span{display:block;color:var(--grey);font-size:13px;line-height:1.35;margin-top:3px}
-.node:hover{background:#2f2f2f}
-.node.on{background:var(--blue);color:#fff}
-.node.on span{color:#dbe3ff}
-.mid{padding:18px 13px;min-height:150px}
-.arr{color:var(--grey);text-align:center;font-size:20px}
-.archd{margin-top:18px;padding-top:14px;border-top:1px solid #333;font-size:15px;color:#d9d9d6;min-height:5.2em}
+/* demonstrações */
+.box{margin-top:20px;border:1px solid var(--rule);border-radius:12px;background:var(--box);overflow:hidden}
+.boxh{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--rule);font-size:14px;font-weight:500}
+.boxh span{color:var(--mute);font-weight:400}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:8px 14px;text-align:left;font-size:14px;line-height:1.3;background:none;border:1.5px solid #555}
-.chip:hover{border-color:var(--ink)}
-.paper{margin-top:16px;background:#fbfaf6;color:#151515;padding:22px 22px 18px;box-shadow:10px 10px 0 #000}
-.paper header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #151515;padding-bottom:10px}
-.paper header b{font-stretch:112%;font-size:18px}
-.paper header span{font-size:13px;color:#555}
-.fld{padding:10px 0;border-bottom:1px dashed #c9c6bc}
-.fld small{display:block;font-size:13px;color:#666}
-.fld output{display:block;font-weight:600;min-height:1.5em}
-.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.pick button{min-height:40px;padding:6px 12px;border:1.5px solid #151515;background:#fff;font-size:14px;font-weight:600}
-.pick button:hover{background:#151515;color:#fff}
-.pf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
-.pf span{font-size:14px;color:#444;max-width:30ch}
-.go{min-height:44px;padding:0 16px;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:15px}
-.go:disabled{background:#c9c6bc;color:#6b6b6b;cursor:default}
-.stamp{display:inline-block;border:2px solid #1d7a43;color:#1d7a43;font-weight:800;padding:1px 8px;transform:rotate(-3deg)}
-.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:88px}
-.cases article{border-top:4px solid var(--ink);padding-top:18px}
-.cases h3{font-size:22px;margin-top:8px}
-.cases p{color:#cfcfcc;font-size:16px;margin-top:12px}
-.cases .with{font-size:14px}
-
-/* demonstração */
-#demo{background:var(--blue);color:#fff}
-#demo .lede{color:#e3e9ff}
-.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:40px;box-shadow:14px 14px 0 var(--deep)}
-.pane{display:flex;flex-direction:column;height:560px}
-.pane.c{background:#efede8;color:#151515}
-.pane.t{background:#0e0e0e;color:var(--ink)}
-.bar{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;font-weight:700;font-size:15px}
-.pane.c .bar{background:#fff;border-bottom:1px solid #dcd9d2}
-.pane.t .bar{border-bottom:1px solid var(--line)}
-.bar span{font-weight:400;color:#777}
-.pane.t .bar span{color:var(--grey)}
-.chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:82%;background:#fff;border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:15px;line-height:1.42;box-shadow:0 1px 0 #d6d2c9}
-.msg.u{align-self:flex-end;background:#dbe4ff;border-radius:14px 4px 14px 14px}
-.msg.s{align-self:center;background:none;box-shadow:none;color:#666;font-size:14px;text-align:center}
-.typing{display:flex;gap:4px;padding:12px;background:#fff;border-radius:14px;align-self:flex-start}
-.typing i{width:6px;height:6px;border-radius:50%;background:#999;animation:tp 1s infinite}
+.chip{min-height:40px;padding:8px 12px;text-align:left;font-size:14px;line-height:1.35;border:1px solid #30333b;border-radius:8px;background:var(--bg)}
+.chip:hover{border-color:var(--link);color:#fff}
+.chip.alt{border-style:dashed;color:var(--mute)}
+.alex{padding:16px}
+.form{margin-top:14px;border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+.fld{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;padding:10px 14px;border-bottom:1px solid var(--rule);font-size:14px}
+.fld small{color:var(--mute);font-size:14px}
+.fld output{color:var(--ink);font-weight:500}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pick button{min-height:36px;padding:4px 12px;border:1px solid var(--link);border-radius:6px;background:none;color:var(--link);font-size:14px}
+.pick button:hover{background:var(--link);color:var(--bg)}
+.pf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.go{min-height:40px;padding:0 14px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px}
+.go:disabled{background:#262930;color:var(--faint);cursor:default}
+.ok{color:#7ad19b;font-weight:600}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pane{display:flex;flex-direction:column;height:520px}
+.pane+.pane{border-left:1px solid var(--rule)}
+.chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--chat)}
+.msg{max-width:88%;padding:8px 11px;border-radius:10px;background:#1a1d23;font-size:14px;line-height:1.45}
+.msg.u{align-self:flex-end;background:var(--mine)}
+.msg.s{align-self:center;background:none;color:var(--mute);font-size:13px;text-align:center}
+.typing{display:flex;gap:4px;padding:11px 12px;border-radius:10px;background:#1a1d23;align-self:flex-start}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:tp 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes tp{50%{opacity:.25}}
-.pane.c .chips{padding:12px 16px 16px;border-top:1px solid #dcd9d2;background:#f7f6f2}
-.pane.c .chip{border-color:#151515;background:#fff;font-weight:600}
-.pane.c .chip:hover{background:#151515;color:#fff}
-.pane.c .chip.alt{border-style:dashed;font-weight:400}
-.pane.c .chips small{font-size:14px;color:#666;padding:12px 0}
-.trace{flex:1;overflow-y:auto;padding:4px 18px 16px;font-size:14px}
-.ev{padding:12px 0;border-bottom:1px solid var(--line)}
-.ev pre{font:13px/1.45 var(--mono);color:#bdbdbd;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0}
-.ev .fn{font-family:var(--mono);color:var(--sky)}
-.ev .good{color:#6fd49a;font-weight:700}
-.ev .bad{color:#ff8a80;font-weight:700}
-.why{color:#e6e6e3;margin-top:8px;padding-left:12px;border-left:2px solid #555}
-#demo .fine{color:#dbe3ff;margin-top:20px}
-
-/* experiência */
-.jobs{margin-top:48px;border-top:8px solid var(--ink)}
-.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px 32px;padding:28px 0;border-bottom:1px solid var(--line)}
-.when b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1}
-.when span{color:var(--grey);font-size:15px}
-.co{color:var(--grey);margin-top:6px}
-.job ul{margin-top:14px;padding-left:20px;color:#cfcfcc;font-size:16px}
-.job li+li{margin-top:8px}
+.pane .chips{padding:12px 14px;border-top:1px solid var(--rule)}
+.pane .chips small{color:var(--mute);font-size:14px;padding:9px 0}
+.trace{flex:1;overflow-y:auto;padding:2px 16px 14px;font-size:13px;background:var(--bg)}
+.ev{padding:10px 0;border-bottom:1px solid var(--rule)}
+.ev>b{font-family:var(--mono);font-weight:500;font-size:13px}
+.ev pre{font:12.5px/1.5 var(--mono);color:var(--mute);white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0}
+.ev .fn{font-family:var(--mono);color:var(--link)}
+.ev .good{color:#7ad19b}
+.ev .bad{color:#ff8a80}
+.why{color:#c9ccd3;margin-top:6px;font-size:13px}
+.fine{color:var(--faint);font-size:13px;margin-top:10px}
 
 /* stack */
-.st{margin-top:48px;border-top:8px solid var(--ink)}
-.sr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px 32px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
-.sr>b{font-size:18px;padding-top:4px}
-.it{display:flex;flex-wrap:wrap;gap:14px 28px}
-.it span{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:600}
-.it img,.it svg{width:30px;height:30px;flex:none}
-.sr p{color:#cfcfcc;font-size:16px;margin-top:10px}
+.sr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.sr:first-child{padding-top:0}
+.sr>b{font-weight:500;font-size:15px;color:var(--ink)}
+.it{display:flex;flex-wrap:wrap;gap:8px 18px}
+.it span{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.it img,.it svg{width:22px;height:22px;flex:none}
+.sr p{color:#c9ccd3;font-size:15px;margin-top:6px}
 
 /* contato */
-#contato{background:var(--blue);color:#fff}
-#contato .lede{color:#e3e9ff}
-.mail{display:inline-block;margin-top:28px;font-stretch:112%;font-weight:800;font-size:clamp(24px,4.2vw,56px);line-height:1.05;text-decoration:none;border-bottom:4px solid #fff;overflow-wrap:anywhere}
-.mail:hover{color:#dbe3ff;border-color:#dbe3ff}
-#contato .b{border-color:#fff;color:#fff}
-#contato .b:hover{background:#fff;color:var(--blue)}
-#copy{min-height:48px;padding:0 20px;border:2px dashed #fff;background:none;font-weight:700}
-#copy:hover{background:var(--deep)}
-footer{padding:28px var(--gut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:var(--grey);font-size:14px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.mail a{font-size:18px;font-weight:500}
+#copy{min-height:36px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:var(--box);font-size:14px;color:var(--mute)}
+#copy:hover{color:var(--ink)}
+footer{max-width:880px;margin:72px auto 0;padding:24px max(5vw,16px) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:var(--faint);font-size:13px}
+footer::before{content:"";flex-basis:100%;border-top:1px solid var(--rule);margin-bottom:16px}
+footer a{color:var(--mute)}
 
-@media(max-width:1000px){
- .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
- .feat,.cases{grid-template-columns:minmax(0,1fr)}
- .cases{gap:40px}
+@media(max-width:760px){
+ section,.row{grid-template-columns:minmax(0,1fr)}
+ section{padding-top:48px}
+ .row{gap:2px}
+ .demo{grid-template-columns:minmax(0,1fr)}
+ .pane{height:440px}
+ .pane+.pane{border-left:0;border-top:1px solid var(--rule);height:360px}
 }
-@media(max-width:860px){
- .top{flex-wrap:wrap;gap:0 16px;padding-top:8px}
- .top nav{order:3;width:100%;margin:0;gap:20px;border-top:1px solid var(--line)}
- .cv{margin-left:auto}
- html{scroll-padding-top:120px}
- .hero{grid-template-columns:minmax(0,1fr);min-height:0}
- .htxt{padding-right:var(--gut)}
- .hpic{padding:48px 16px 80px}
- .demo{grid-template-columns:minmax(0,1fr);box-shadow:8px 8px 0 var(--deep)}
- .pane{height:500px}
- .pane.t{height:380px}
+@media(max-width:520px){
+ .head{grid-template-columns:84px minmax(0,1fr);gap:18px}
+ .head img{width:84px;height:84px}
+ .title{font-size:16px}
+ .figs b{font-size:22px}
+ .figs{gap:10px}
+ .sr,.fld{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:640px){
- .num,.job,.sr{grid-template-columns:minmax(0,1fr)}
- .num{gap:6px}
- .svc{grid-template-columns:minmax(0,1fr);gap:28px}
- .arch{grid-template-columns:minmax(0,1fr)}
- .arr{transform:rotate(90deg);line-height:1}
- .mid{min-height:0}
- .paper{box-shadow:6px 6px 0 #000}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
+<div class="page">
 
-<header class="top">
- <a class="me" href="#inicio">Raphael Laureano</a>
- <nav aria-label="Seções"><a href="#numeros">Números</a><a href="#projetos">Projetos</a><a href="#demo">Demonstração</a><a href="#experiencia">Experiência</a><a href="#stack">Stack</a><a href="#contato">Contato</a></nav>
- <a class="cv" href="assets/curriculo-raphael-laureano.pdf" download>Currículo em PDF</a>
-</header>
-
-<main id="inicio">
-
-<section class="hero">
- <div class="htxt">
-  <p class="av">Aberto a vagas remotas ou presenciais em Goiás</p>
+<header class="head">
+ <img src="assets/foto-raphael.jpg" alt="Foto de Raphael Laureano" width="120" height="120">
+ <div>
   <h1>Raphael Laureano</h1>
-  <p class="role">Engenheiro de Software, IA aplicada e automação</p>
-  <p class="pitch">Construo sistemas que rodam em produção para pequenas e médias empresas brasileiras: um ERP em nuvem usado por mais de 100 empresas e agentes de IA que atendem clientes no WhatsApp e emitem notas fiscais a partir de uma frase.</p>
-  <div class="cta">
-   <a class="b pri" href="#projetos">Ver projetos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-   <a class="b" href="assets/curriculo-raphael-laureano.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar currículo</a>
-  </div>
-  <p class="soc"><a href="https://github.com/Fael-boop">GitHub</a><a href="https://linkedin.com/in/raphael-laureano">LinkedIn</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raphael.laureano6@gmail.com">raphael.laureano6@gmail.com</a></p>
+  <p class="title">Engenheiro de Software · IA aplicada e automação</p>
+  <p class="loc">Goiás, Brasil · aberto a vagas remotas ou presenciais em Goiás</p>
  </div>
- <div class="hpic">
-  <div class="pw">
-   <div class="phone" role="img" aria-label="Celular com uma conversa no WhatsApp: a cliente pede horário de corte no sábado e a Lia confirma às 9h com a Carla">
-    <div class="scr" aria-hidden="true">
-     <div class="sb"><span>08:41</span><i></i><span></span></div>
-     <div class="ph"><img src="assets/chamalia-logo.svg" alt=""><div><b>Lia · Studio Bella</b><small>online</small></div></div>
-     <div class="msgs">
-      <p class="m u">Oi! Tem horário pra corte sábado de manhã?<time>08:40</time></p>
-      <p class="m">Tenho sim! Sábado tem 9h com a Carla ou 10h30 com a Júlia. Qual fica melhor?<time>08:40</time></p>
-      <p class="m u">9h com a Carla<time>08:41</time></p>
-      <p class="m">Prontinho! Corte com a Carla, sábado às 9h. Te mando um lembrete na véspera.<time>08:41</time></p>
-     </div>
-     <div class="inp">Mensagem</div>
-    </div>
-   </div>
-  </div>
-  <p class="cap">A Lia, da Chama Lia, marcando um horário. Salão e nomes fictícios.</p>
- </div>
-</section>
+</header>
+<nav class="links" aria-label="Contato">
+ <a class="lk" href="https://github.com/Fael-boop"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+ <a class="lk" href="https://linkedin.com/in/raphael-laureano"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+ <a class="lk" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raphael.laureano6@gmail.com"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>E-mail</a>
+ <a class="lk" href="assets/curriculo-raphael-laureano.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Currículo em PDF</a>
+</nav>
+<nav class="toc" aria-label="Seções"><a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a><a href="#projetos">Projetos</a><a href="#demonstracao">Demonstração</a><a href="#stack">Stack</a><a href="#contato">Contato</a></nav>
 
-<section class="band" id="numeros">
- <div class="top-rule">
-  <h2>Um ERP em produção, atualizado várias vezes por dia</h2>
-  <p class="lede">Sou responsável pelo Sefácil, um ERP em nuvem com emissão fiscal, PDV, financeiro, estoque e integração com marketplaces. Cuido do produto inteiro, do código à infraestrutura, e atendo os clientes quando algo dá errado.</p>
- </div>
- <div class="nums">
-  <div class="num"><b>1.200+</b><p>commits em produção nos últimos 4 meses<small>Sefácil, agosto a dezembro de 2026</small></p></div>
-  <div class="num"><b>580+</b><p>versões publicadas no mesmo período<small>cada uma com número de versão e descrição do que subiu</small></p></div>
-  <div class="num"><b>100+</b><p>empresas usam o ERP que eu mantenho<small>clientes pagantes, de oficinas a lojas em marketplaces</small></p></div>
-  <div class="num"><b>9</b><p>ferramentas no agente de IA da Chama Lia<small>agenda, cancelamento, passagem para a equipe e outras</small></p></div>
- </div>
- <div class="svc">
-  <div><h3>Agentes de IA em produção</h3><p>Atendentes no WhatsApp, emissão de nota fiscal por texto ou voz, leitura de documentos com visão e assistentes de suporte.</p></div>
-  <div><h3>Sistemas web completos</h3><p>Do banco à tela: ERP multiempresa, painéis, cobrança recorrente e permissões, com React, TypeScript e PostgreSQL.</p></div>
-  <div><h3>Integrações e automação</h3><p>Mercado Livre, Shopee, Amazon, TikTok Shop, WhatsApp, maquininhas e SEFAZ conversando sem trabalho manual.</p></div>
-  <div><h3>Infraestrutura e dados</h3><p>Banco de produção em cluster próprio de alta disponibilidade, backups testados e deploy versionado.</p></div>
+<main>
+<section id="sobre">
+ <h2>Sobre</h2>
+ <div class="body">
+  <p>Sou o desenvolvedor responsável pelo <strong>Sefácil</strong>, um ERP em nuvem usado por mais de cem empresas: emissão fiscal, PDV, financeiro, estoque, ordens de serviço e integração com marketplaces. Cuido do produto inteiro, do código à infraestrutura, e atendo diretamente os clientes quando algo dá errado.</p>
+  <p>Meu foco hoje é colocar IA em produção nesse contexto. No Sefácil, construí agentes que emitem nota fiscal a partir de uma frase e leem documentos para configurar cadastros. Fora dele, criei a <strong>Chama Lia</strong>, uma atendente virtual de WhatsApp que agenda horários para salões e clínicas.</p>
+  <p>O que guia meu trabalho: a IA conversa e escolhe a ação, mas o que não pode errar fica em código testado, e toda ação irreversível passa por uma pessoa.</p>
+  <div class="figs">
+   <div><b>1.200+</b><span>commits em produção</span></div>
+   <div><b>580+</b><span>versões publicadas</span></div>
+   <div><b>100+</b><span>empresas usam o sistema</span></div>
+  </div>
+  <p class="note">Sefácil, de agosto a dezembro de 2026.</p>
  </div>
 </section>
 
-<section class="band" id="projetos" style="padding-top:0">
- <h2>Produtos reais, em uso por clientes</h2>
- <p class="lede">Os do Sefácil têm código privado. A Chama Lia tem o código aberto no GitHub.</p>
-
- <article class="feat">
-  <div>
-   <p class="ctx">Projeto próprio, SaaS</p>
-   <div class="pt"><img src="assets/chamalia-logo.svg" alt=""><h3>Chama Lia</h3></div>
-   <p class="meta">Desde outubro de 2026 · v1.7.1 em produção · 197 commits</p>
-   <p class="d">Atendente virtual no WhatsApp para salões de beleza, clínicas e barbearias. Agenda, remarca e cancela horários, responde sobre serviços e preços, manda lembrete na véspera e passa a conversa para a equipe quando não deve decidir sozinha. Tem painel do dono, planos e cobrança por Pix e cartão.</p>
-   <ul class="dec">
-    <li><b>A IA conversa, o código decide.</b>Os horários livres saem de uma função testada, e o banco torna impossível marcar dois clientes no mesmo horário.</li>
-    <li><b>Pessoa no circuito.</b>Quando o assunto pede uma pessoa, a conversa vai para o responsável e a Lia para de responder.</li>
-    <li><b>Custo medido por conversa.</b>Cache do que se repete, histórico limitado e registro de uso por empresa.</li>
+<section id="experiencia">
+ <h2>Experiência</h2>
+ <div>
+  <div class="item">
+   <p class="when">dez 2024 – hoje</p>
+   <h3>Engenheiro de Software, IA e automação · Sefácil</h3>
+   <p class="sub">ERP em nuvem para pequenas e médias empresas</p>
+   <ul>
+    <li>Responsável pelo desenvolvimento, pela infraestrutura e pelo suporte técnico de um ERP multiempresa com mais de 100 clientes pagantes.</li>
+    <li>Emissão fiscal completa: <span class="nb">NF-e</span>, <span class="nb">NFC-e</span>, <span class="nb">NFS-e</span> no padrão nacional, <span class="nb">CT-e</span> e <span class="nb">MDF-e</span>, já com os novos impostos da reforma tributária (IBS/CBS).</li>
+    <li>Integrações com Mercado Livre, Shopee, Amazon e TikTok Shop: o pedido vira nota fiscal e a nota volta para a loja sozinha.</li>
+    <li>Pagamentos: maquininha integrada (TEF), mensalidade recorrente no cartão e cobrança automática pelo WhatsApp.</li>
+    <li>Agentes de IA em produção, revisões de segurança, verificação em duas etapas e migração do banco de produção para um cluster próprio de alta disponibilidade.</li>
    </ul>
-   <p class="with">TypeScript, Node 22, Fastify, Claude, PostgreSQL, React, Vitest e Docker.</p>
-   <div class="cta"><a class="b pri" href="https://chamalia.com.br">Conhecer a Chama Lia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="b" href="https://github.com/Fael-boop/chamalia"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Código no GitHub</a></div>
+   <div class="tags"><span>TypeScript</span><span>React</span><span>PostgreSQL</span><span>Supabase</span><span>Deno</span><span>Claude</span><span>AWS</span><span>Docker</span></div>
   </div>
-  <div class="vis">
-   <p class="hint">Como funciona por dentro. Toque em cada parte.</p>
-   <div class="arch">
-    <div class="col">
-     <button class="node" type="button" data-i="0"><b>Cliente</b><span>WhatsApp, texto ou áudio</span></button>
-     <button class="node" type="button" data-i="1"><b>Painel do dono</b><span>React + Vite</span></button>
-    </div>
-    <div class="arr" aria-hidden="true">→</div>
-    <button class="node mid on" type="button" data-i="2"><b>Servidor da Lia</b><span>Fastify + TypeScript: conversa, ferramentas e lembretes</span></button>
-    <div class="arr" aria-hidden="true">⇄</div>
-    <div class="col">
-     <button class="node" type="button" data-i="3"><b>Claude</b><span>escolhe a ferramenta</span></button>
-     <button class="node" type="button" data-i="4"><b>PostgreSQL</b><span>agenda e empresas</span></button>
-     <button class="node" type="button" data-i="5"><b>Whisper</b><span>áudio para texto</span></button>
+  <div class="item">
+   <p class="when">out 2026 – hoje</p>
+   <h3>Fundador e Engenheiro de IA · Chama Lia</h3>
+   <p class="sub">Atendente virtual no WhatsApp</p>
+   <ul>
+    <li>Produto criado do zero e mantido sozinho: agente de agendamento, painel do dono, cobrança, site e infraestrutura com backup diário testado.</li>
+    <li>Testes automatizados de agenda, lembretes, cobrança, autenticação e transcrição de áudio.</li>
+   </ul>
+   <div class="tags"><span>TypeScript</span><span>Node.js</span><span>Fastify</span><span>Claude</span><span>PostgreSQL</span><span>Vitest</span></div>
+  </div>
+  <div class="item">
+   <p class="when">em andamento</p>
+   <h3>Bacharelado em Engenharia de Software · UniGoiás</h3>
+   <p class="sub">4º período</p>
+  </div>
+  <a class="more" href="assets/curriculo-raphael-laureano.pdf" download>Baixar o currículo completo em PDF</a>
+ </div>
+</section>
+
+<section id="projetos">
+ <h2>Projetos</h2>
+ <div>
+  <div class="item">
+   <p class="when">Projeto próprio · 2026</p>
+   <h3><a href="https://chamalia.com.br">Chama Lia <span class="ar">↗</span></a></h3>
+   <p>Atendente virtual no WhatsApp para salões de beleza, clínicas e barbearias. Agenda, remarca e cancela horários, responde sobre serviços e preços, manda lembrete na véspera e passa a conversa para a equipe quando não deve decidir sozinha. Em produção na versão 1.7.1.</p>
+   <ul>
+    <li>Os horários livres saem de uma função testada, e uma regra do banco impede dois clientes no mesmo horário.</li>
+    <li>Quando o assunto pede uma pessoa, a conversa vai para o responsável e a Lia para de responder.</li>
+    <li>Custo medido por conversa, com cache do que se repete e histórico limitado.</li>
+   </ul>
+   <p><a href="https://github.com/Fael-boop/chamalia">Código no GitHub</a> · <a href="#demonstracao">Ver a demonstração</a></p>
+  </div>
+  <div class="item">
+   <p class="when">Sefácil · 2026</p>
+   <h3>Alex: nota fiscal por texto ou voz</h3>
+   <p>Emitir uma <span class="nb">NFS-e</span> exige preencher dezenas de campos fiscais. O dono da empresa quer só dizer o que vendeu. O Alex recebe uma frase e monta a nota para ele conferir; nada é transmitido sem confirmação, e com dois clientes de nome parecido ele pergunta em vez de escolher.</p>
+   <div class="box alex">
+    <div class="chips" id="alexChips"></div>
+    <div class="form">
+     <div class="fld"><small>Cliente</small><output id="f0">–</output></div>
+     <div class="fld"><small>Valor</small><output id="f1">–</output></div>
+     <div class="fld"><small>Descrição</small><output id="f2">–</output></div>
+     <div class="fld"><small>Item da lista</small><output id="f3">–</output></div>
+     <div class="pf"><span id="alexSt">Escolha um pedido acima.</span><button class="go" id="alexOk" type="button" disabled>Confirmar e transmitir</button></div>
     </div>
    </div>
-   <p class="archd" id="archd" aria-live="polite"></p>
+   <p class="fine">Simulação no navegador. Nenhuma nota é transmitida.</p>
   </div>
- </article>
-
- <article class="feat">
-  <div>
-   <p class="ctx">Sefácil, agente de IA</p>
-   <div class="pt"><h3>Alex: nota fiscal por texto ou voz</h3></div>
-   <p class="meta">Novembro de 2026 · em produção</p>
-   <p class="d">Emitir uma <span class="nb">NFS-e</span> exige preencher dezenas de campos fiscais. O dono da empresa quer só dizer o que vendeu. O Alex recebe uma frase e monta a nota para ele conferir.</p>
-   <ul class="dec">
-    <li><b>Nada sai sem confirmação.</b>O agente monta o rascunho; a transmissão depende do clique do usuário.</li>
-    <li><b>Na dúvida, pergunta.</b>Com dois clientes de nome parecido, o agente pergunta em vez de escolher.</li>
-    <li><b>Primeiro organizar, depois pôr IA.</b>Separei a emissão num serviço único, que atende a tela, o agente e a emissão em lote.</li>
-   </ul>
-   <p class="with">Claude com ferramentas, Deno, PostgreSQL e React.</p>
-  </div>
-  <div class="vis">
-   <p class="hint">Experimente: escolha um pedido e confirme.</p>
-   <div class="chips" id="alexChips"></div>
-   <div class="paper">
-    <header><b>Rascunho da nota</b><span>NFS-e</span></header>
-    <div class="fld"><small>Cliente</small><output id="f0">·</output></div>
-    <div class="fld"><small>Valor</small><output id="f1">·</output></div>
-    <div class="fld"><small>Descrição do serviço</small><output id="f2">·</output></div>
-    <div class="fld"><small>Item da lista de serviços</small><output id="f3">·</output></div>
-    <div class="pf"><span id="alexSt">Escolha um pedido acima.</span><button class="go" id="alexOk" type="button" disabled>Confirmar e transmitir</button></div>
-   </div>
-  </div>
- </article>
-
- <div class="cases">
-  <article>
-   <p class="ctx">Sefácil, visão e assistente</p>
-   <h3>Leitura de documentos e assistente do sistema</h3>
-   <p>O cliente envia uma nota antiga em PDF ou foto e o cadastro fiscal se preenche para revisão. E a Secíl, assistente com base de conhecimento que atende o cliente e ajuda a equipe, só com consultas de leitura.</p>
-  </article>
-  <article>
-   <p class="ctx">Sefácil, dados, sem IA</p>
+  <div class="item">
+   <p class="when">Sefácil · dados, sem IA</p>
    <h3>Tradutor de rejeições da SEFAZ</h3>
    <p>A SEFAZ muitas vezes recusa a nota sem dizer o campo. Analisei 2.072 rejeições reais e criei um diagnóstico que aponta o erro e explica a correção em português simples, em cerca de 55 códigos.</p>
-  </article>
-  <article>
-   <p class="ctx">Sefácil, infraestrutura</p>
+  </div>
+  <div class="item">
+   <p class="when">Sefácil · visão e assistente</p>
+   <h3>Leitura de documentos e assistente do sistema</h3>
+   <p>O cliente envia uma nota antiga em PDF ou foto e o cadastro fiscal se preenche para revisão. E a Secíl, assistente com base de conhecimento que atende o cliente e ajuda a equipe, só com consultas de leitura.</p>
+  </div>
+  <div class="item">
+   <p class="when">Sefácil · infraestrutura</p>
    <h3>Banco de produção em cluster próprio</h3>
-   <p>Migrei o banco de produção para um cluster PostgreSQL próprio de alta disponibilidade, em provedores diferentes, com os clientes usando o sistema e sem perda de dados.</p>
-  </article>
- </div>
-</section>
-
-<section class="band" id="demo">
- <h2>Converse com a Lia e veja o que acontece por trás</h2>
- <p class="lede">Escolha uma mensagem como se fosse a cliente de um salão. Ao lado aparece cada passo do agente: qual ferramenta a IA chamou, o que o sistema respondeu e onde ficam as travas.</p>
- <div class="demo">
-  <div class="pane c">
-   <div class="bar">Lia · Studio Bella <span>atendente virtual</span></div>
-   <div class="chat" id="chat" aria-live="polite"></div>
-   <div class="chips" id="chips"></div>
-  </div>
-  <div class="pane t">
-   <div class="bar">Por trás da conversa <span>IA e sistema</span></div>
-   <div class="trace" id="trace"></div>
-  </div>
- </div>
- <p class="fine">Simulação no navegador, com o mesmo fluxo e os mesmos nomes de ferramenta do sistema real. Negócio e nomes fictícios; nenhuma IA é chamada nesta página.</p>
-</section>
-
-<section class="band" id="experiencia">
- <h2>Onde estou construindo</h2>
- <div class="jobs">
-  <div class="job">
-   <div class="when"><b>2024 – hoje</b><span>desde dezembro de 2024</span></div>
-   <div>
-    <h3>Engenheiro de Software, IA e automação</h3>
-    <p class="co">Sefácil, ERP em nuvem para pequenas e médias empresas</p>
-    <ul>
-     <li>Responsável pelo desenvolvimento, pela infraestrutura e pelo suporte técnico de um ERP multiempresa com mais de 100 clientes pagantes. Nos últimos quatro meses: mais de 1.200 commits em produção e mais de 580 versões publicadas.</li>
-     <li>Emissão fiscal completa: <span class="nb">NF-e</span>, <span class="nb">NFC-e</span>, <span class="nb">NFS-e</span> no padrão nacional, <span class="nb">CT-e</span> e <span class="nb">MDF-e</span>, já com os novos impostos da reforma tributária (IBS/CBS).</li>
-     <li>Integrações com Mercado Livre, Shopee, Amazon e TikTok Shop: o pedido vira nota fiscal e a nota volta para a loja sozinha.</li>
-     <li>Pagamentos: maquininha integrada (TEF), mensalidade recorrente no cartão e cobrança automática pelo WhatsApp.</li>
-     <li>Agentes de IA em produção, revisões de segurança, verificação em duas etapas e migração do banco para um cluster próprio.</li>
-    </ul>
-   </div>
-  </div>
-  <div class="job">
-   <div class="when"><b>2026 – hoje</b><span>desde outubro de 2026</span></div>
-   <div>
-    <h3>Fundador e Engenheiro de IA</h3>
-    <p class="co">Chama Lia, atendente virtual no WhatsApp</p>
-    <ul>
-     <li>Produto criado do zero e mantido sozinho: agente de agendamento, painel do dono, cobrança, site e infraestrutura com backup diário testado.</li>
-     <li>Testes automatizados de agenda, lembretes, cobrança, autenticação e transcrição de áudio.</li>
-    </ul>
-   </div>
-  </div>
-  <div class="job">
-   <div class="when"><b>Em curso</b><span>4º período</span></div>
-   <div>
-    <h3>Bacharelado em Engenharia de Software</h3>
-    <p class="co">UniGoiás</p>
-   </div>
+   <p>Migrei o banco de produção para um cluster PostgreSQL de alta disponibilidade, em provedores diferentes, com os clientes usando o sistema e sem perda de dados.</p>
   </div>
  </div>
 </section>
 
-<section class="band" id="stack" style="padding-top:0">
- <h2>Tecnologias do dia a dia</h2>
- <div class="st">
-  <div class="sr"><b>Linguagens e runtime</b><div><div class="it"><span><img src="assets/icons/ts.svg" alt="" width="30" height="30" loading="lazy">TypeScript</span><span><img src="assets/icons/js.svg" alt="" width="30" height="30" loading="lazy">JavaScript</span><span><img src="assets/icons/nodejs.svg" alt="" width="30" height="30" loading="lazy">Node.js</span><span><img src="assets/icons/deno.svg" alt="" width="30" height="30" loading="lazy">Deno</span></div></div></div>
+<section id="demonstracao">
+ <h2>Demonstração</h2>
+ <div>
+  <h3 style="font-size:17px;font-weight:600">Converse com a Lia e veja o que roda por trás</h3>
+  <p style="color:#c9ccd3;margin-top:8px">Escolha uma mensagem como se fosse a cliente de um salão. O painel "Por trás da conversa" mostra cada passo do agente: qual ferramenta a IA chamou, o que o sistema respondeu e onde ficam as travas.</p>
+  <div class="box demo">
+   <div class="pane">
+    <div class="boxh">Lia · Studio Bella <span>atendente virtual</span></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+   </div>
+   <div class="pane">
+    <div class="boxh">Por trás da conversa <span>IA e sistema</span></div>
+    <div class="trace" id="trace"></div>
+   </div>
+  </div>
+  <p class="fine">Simulação com o mesmo fluxo e os mesmos nomes de ferramenta do sistema real. Negócio e nomes fictícios; nenhuma IA é chamada nesta página.</p>
+ </div>
+</section>
+
+<section id="stack">
+ <h2>Stack</h2>
+ <div>
+  <div class="sr"><b>Linguagens</b><div><div class="it"><span><img src="assets/icons/ts.svg" alt="" width="30" height="30" loading="lazy">TypeScript</span><span><img src="assets/icons/js.svg" alt="" width="30" height="30" loading="lazy">JavaScript</span><span><img src="assets/icons/nodejs.svg" alt="" width="30" height="30" loading="lazy">Node.js</span><span><img src="assets/icons/deno.svg" alt="" width="30" height="30" loading="lazy">Deno</span></div></div></div>
   <div class="sr"><b>Front-end</b><div><div class="it"><span><img src="assets/icons/react.svg" alt="" width="30" height="30" loading="lazy">React</span><span><img src="assets/icons/nextjs.svg" alt="" width="30" height="30" loading="lazy">Next.js</span><span><img src="assets/icons/tailwind.svg" alt="" width="30" height="30" loading="lazy">Tailwind</span></div></div></div>
-  <div class="sr"><b>Back-end e dados</b><div><div class="it"><span><img src="assets/icons/postgres.svg" alt="" width="30" height="30" loading="lazy">PostgreSQL</span><span><img src="assets/icons/supabase.svg" alt="" width="30" height="30" loading="lazy">Supabase</span><span><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="60" fill="#242938"/><text x="128" y="156" text-anchor="middle" font-size="82" font-weight="800" font-family="Archivo,system-ui,sans-serif" fill="#8ba6ff">API</text></svg>API REST</span></div></div></div>
+  <div class="sr"><b>Back-end e dados</b><div><div class="it"><span><img src="assets/icons/postgres.svg" alt="" width="30" height="30" loading="lazy">PostgreSQL</span><span><img src="assets/icons/supabase.svg" alt="" width="30" height="30" loading="lazy">Supabase</span><span><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="60" fill="#242938"/><text x="128" y="156" text-anchor="middle" font-size="82" font-weight="800" font-family="Geist,system-ui,sans-serif" fill="#8ba6ff">API</text></svg>API REST</span></div></div></div>
   <div class="sr"><b>Infraestrutura</b><div><div class="it"><span><img src="assets/icons/aws.svg" alt="" width="30" height="30" loading="lazy">AWS</span><span><img src="assets/icons/docker.svg" alt="" width="30" height="30" loading="lazy">Docker</span><span><img src="assets/icons/linux.svg" alt="" width="30" height="30" loading="lazy">Linux</span><span><img src="assets/icons/cloudflare.svg" alt="" width="30" height="30" loading="lazy">Cloudflare</span><span><img src="assets/icons/vercel.svg" alt="" width="30" height="30" loading="lazy">Vercel</span></div></div></div>
   <div class="sr"><b>Qualidade</b><div><div class="it"><span><img src="assets/icons/vitest.svg" alt="" width="30" height="30" loading="lazy">Vitest</span><span><img src="assets/icons/git.svg" alt="" width="30" height="30" loading="lazy">Git</span></div><p>Testes automatizados, ambiente de desenvolvimento separado, deploy versionado e revisões de segurança.</p></div></div>
   <div class="sr"><b>IA aplicada</b><div><div class="it"><span><svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="60" fill="#242938"/><g transform="translate(48 48) scale(6.667)"><path fill="#D97757" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></g></svg>Claude</span></div><p>Agentes com ferramentas, saída estruturada, cache de prompt, escolha de modelo por custo, visão, transcrição de áudio e custo medido por conversa.</p></div></div>
@@ -454,21 +306,17 @@ footer{padding:28px var(--gut);display:flex;flex-wrap:wrap;justify-content:space
  </div>
 </section>
 
-<section class="band" id="contato">
- <h2>Respondo rápido por <span class="nb">e-mail</span> ou LinkedIn</h2>
- <p class="lede">Estou aberto a vagas remotas ou presenciais em Goiás.</p>
- <a class="mail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raphael.laureano6@gmail.com">raphael.laureano6<wbr>@gmail.com</a>
- <div class="cta">
-  <button type="button" id="copy">Copiar e-mail</button>
-  <a class="b" href="https://linkedin.com/in/raphael-laureano"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
-  <a class="b" href="https://github.com/Fael-boop"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
-  <a class="b" href="assets/curriculo-raphael-laureano.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar currículo</a>
+<section id="contato">
+ <h2>Contato</h2>
+ <div class="body">
+  <p>Estou aberto a vagas remotas ou presenciais em Goiás. O jeito mais rápido de falar comigo é por e-mail ou pelo <a href="https://linkedin.com/in/raphael-laureano">LinkedIn</a>.</p>
+  <div class="mail"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raphael.laureano6@gmail.com">raphael.laureano6@gmail.com</a><button type="button" id="copy">Copiar</button></div>
  </div>
 </section>
-
 </main>
+</div>
 
-<footer><span>© 2026 Raphael Laureano, Goiás, Brasil</span><a href="https://github.com/Fael-boop">github.com/Fael-boop</a></footer>
+<footer><span>© 2026 Raphael Laureano</span><a href="https://github.com/Fael-boop/fael-boop.github.io">Código deste site</a></footer>
 
 <script>
 {
@@ -477,9 +325,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
 
-/* copiar e-mail */
 const cp=$('copy');
-cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('raphael.laureano6@gmail.com');cp.textContent='Copiado'}catch{cp.textContent='Selecione e copie'}setTimeout(()=>cp.textContent='Copiar e-mail',1800)});
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('raphael.laureano6@gmail.com');cp.textContent='Copiado'}catch{cp.textContent='Selecione e copie'}setTimeout(()=>cp.textContent='Copiar',1800)});
 
 /* demonstração da Lia */
 const sat=new Date();sat.setDate(sat.getDate()+((6-sat.getDay()+7)%7||7));
@@ -512,7 +359,7 @@ const put=(box,cls,html)=>{const d=document.createElement('div');d.className=cls
 const fmt=t=>esc(t).replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
 const ev=(head,body,why)=>put(trace,'ev',head+(body?'<pre>'+esc(body)+'</pre>':'')+(why?'<div class="why">'+esc(why)+'</div>':''));
 const showChips=ids=>{chips.innerHTML=ids.map(i=>`<button class="chip${C[i].alt?' alt':''}" type="button" data-c="${i}">${esc(C[i].l)}</button>`).join('')+(ids===START?'':'<button class="chip alt" type="button" data-c="reset">Recomeçar</button>')};
-const reset=()=>{chat.innerHTML='';trace.innerHTML='';put(chat,'msg',fmt('Oi! Sou a Lia, atendente virtual do Studio Bella. Como posso te ajudar?'));ev('<b>Aguardando mensagem</b>','','Instruções, serviços, horários e regras do negócio vêm primeiro (em cache); hora atual e cliente por último.');showChips(START)};
+const reset=()=>{chat.innerHTML='';trace.innerHTML='';put(chat,'msg',fmt('Oi! Sou a Lia, atendente virtual do Studio Bella. Como posso te ajudar?'));ev('<b>aguardando mensagem</b>','','Instruções, serviços, horários e regras do negócio vêm primeiro (em cache); hora atual e cliente por último.');showChips(START)};
 let busy=false;
 const play=async id=>{
  if(busy)return;busy=true;chips.innerHTML='<small>A Lia está respondendo…</small>';
@@ -529,13 +376,6 @@ const play=async id=>{
 chips.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;c.dataset.c==='reset'?reset():play(c.dataset.c)});
 reset();
 
-/* arquitetura */
-const AD=['A cliente escreve ou manda áudio pelo WhatsApp. A mensagem chega ao servidor por webhook; trocar de canal (por exemplo, para a API oficial da Meta) não mexe no resto.','O dono configura serviços, profissionais, horários e regras, e testa a atendente num chat antes de conectar o número real.','Recebe a mensagem, carrega o contexto do negócio e as últimas conversas, chama a IA com as ferramentas e confere cada ação no banco. Também cuida dos lembretes e da passagem para a equipe.','Conversa com a cliente e escolhe a ferramenta certa. No máximo 8 rodadas por mensagem; se a IA falhar, a cliente recebe uma resposta fixa e segura.','Dados separados por empresa. Uma regra do próprio banco impede dois agendamentos no mesmo horário, e cada uso da IA fica registrado por empresa.','Áudios viram texto antes de chegar à IA, que trata o resultado como uma mensagem comum.'];
-const nodes=[...document.querySelectorAll('.node')];
-const pick=n=>{nodes.forEach(x=>x.classList.toggle('on',x===n));$('archd').textContent=AD[+n.dataset.i]};
-nodes.forEach(n=>{n.addEventListener('pointerenter',()=>pick(n));n.addEventListener('focus',()=>pick(n));n.addEventListener('click',()=>pick(n))});
-pick(nodes[2]);
-
 /* Alex */
 const AX=[
  {l:'Nota de 450 pra Oficina São Jorge, revisão do mês',v:['Oficina São Jorge Ltda','R$ 450,00','Revisão mensal de veículos','14.01 · Manutenção de veículos']},
@@ -546,12 +386,12 @@ const F=[0,1,2,3].map(i=>$('f'+i)),st=$('alexSt'),okb=$('alexOk');let run=0;
 $('alexChips').innerHTML=AX.map((a,i)=>`<button class="chip" type="button" data-a="${i}">${esc(a.l)}</button>`).join('');
 const fill=async(a,me)=>{for(let i=1;i<4;i++){await wait(280);if(me!==run)return;F[i].textContent=a.v[i]}st.textContent='Rascunho pronto. Nada foi enviado ainda.';okb.disabled=false};
 $('alexChips').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=AX[+b.dataset.a],me=++run;
- F.forEach(f=>f.textContent='·');okb.disabled=true;st.textContent='O agente está montando o rascunho…';await wait(400);if(me!==run)return;
+ F.forEach(f=>f.textContent='–');okb.disabled=true;st.textContent='O agente está montando o rascunho…';await wait(400);if(me!==run)return;
  if(a.amb){F[0].innerHTML='Achei dois clientes parecidos. Qual deles?<span class="pick">'+a.amb.map(n=>`<button type="button">${esc(n)}</button>`).join('')+'</span>';st.textContent='O agente pergunta em vez de escolher.';
   F[0].onclick=e2=>{if(e2.target.tagName!=='BUTTON'||me!==run)return;F[0].onclick=null;F[0].textContent=e2.target.textContent;st.textContent='O agente está montando o rascunho…';fill(a,me)}}
  else{F[0].textContent=a.v[0];fill(a,me)}
 });
-okb.addEventListener('click',()=>{okb.disabled=true;st.innerHTML='<span class="stamp">Autorizada</span> Simulação: nenhuma nota foi transmitida.'});
+okb.addEventListener('click',()=>{okb.disabled=true;st.innerHTML='<span class="ok">Autorizada</span> · simulação, nenhuma nota foi transmitida.'});
 }
 </script>
 </body>
